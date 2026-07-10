@@ -45,6 +45,7 @@ enable_testing()
 add_executable(unit_tests
   tests/test_main.cpp
   tests/test_routing.cpp
-  tests/test_graph.cpp)
+  tests/test_graph.cpp
+  tests/test_edge_cases.cpp)
 target_link_libraries(unit_tests PRIVATE transitlock_core)
 add_test(NAME unit_tests COMMAND unit_tests)

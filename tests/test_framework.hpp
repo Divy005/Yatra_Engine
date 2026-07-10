@@ -11,6 +11,7 @@ inline int& failures() { static int f = 0; return f; }
 
 void run_graph_tests();
 void run_routing_tests();
+void run_edge_case_tests();
 
 }  // namespace tltest
 
