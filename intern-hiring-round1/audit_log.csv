@@ -1,0 +1,27 @@
+file,rule,rows_affected,detail
+health,ts: unparseable dropped (NaT/corrupt),14,
+health,ts: epoch-1970 dropped,5,
+health,ts: future-2099 dropped,13,
+health,id: invalid UUIDv4 vehicle_id dropped,66,5 phantom ids
+health,num: 'fuel_level_pct' junk-token -> NaN,22,
+health,"range: 'fuel_level_pct' outside [0.0,100.0] -> NaN",88,
+health,num: 'oil_life_pct' junk-token -> NaN,12,
+health,"range: 'oil_life_pct' outside [0.0,100.0] -> NaN",48,
+health,num: 'odometer_mi' junk-token -> NaN,16,
+health,"dup: (vehicle_id,timestamp) -> keep first",133,
+health,odo: single-sample spike -> NaN,88,
+accel,ts: unparseable dropped (NaT/corrupt),7,
+accel,ts: epoch-1970 dropped,10,
+accel,ts: future-2099 dropped,11,
+accel,id: invalid UUIDv4 vehicle_id dropped,66,5 phantom ids
+accel,num: 'acceleration_long_g' junk-token -> NaN,24,
+accel,range: 'acceleration_long_g' |g|>3.0 -> NaN,38,
+accel,num: 'acceleration_lat_g' junk-token -> NaN,21,
+accel,range: 'acceleration_lat_g' |g|>3.0 -> NaN,40,
+accel,"dup: (vehicle_id,timestamp) -> keep first",133,
+dynamics,ts: junk timestamps dropped,34,
+dynamics,id: invalid UUIDv4 vehicle_id dropped,66,5 phantom ids
+dynamics,"range: 'speed_mph' outside [0.0,120.0] -> NaN",39,
+dynamics,"range: 'engine_rpm' outside [0.0,8000.0] -> NaN",39,
+dynamics,"dup: (vehicle_id,timestamp) -> keep first",134,
+metadata,"vehicles with NO metadata (kept, cols NaN)",0,0 vehicle_ids
